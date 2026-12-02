@@ -1,0 +1,76 @@
+/* Aulas: complements ../notas/main.css */
+
+#title-mascot {
+    top: 50%;
+    right: -4.6em;
+    height: 6.5em;
+}
+
+#title-wrap { max-width: 100%; }
+
+#lesson-title {
+    margin: 0.2em 0 0 0;
+    font-size: 1.5em;
+    font-weight: normal;
+    text-align: center;
+    line-height: 1.2;
+    color: var(--red);
+}
+
+/* wiki-style list */
+
+#levels {
+    max-width: 38em;
+    margin: 2em auto 3em auto;
+    padding: 0;
+}
+
+#levels h3 {
+    margin: 1.6em 0 0.3em 0;
+    padding-bottom: 0.15em;
+    font-size: 1.35em;
+    font-weight: normal;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+}
+
+#levels ul {
+    margin: 0.6em 0 0 0;
+    padding-left: 1.4em;
+    list-style: square;
+}
+
+#levels li {
+    margin: 0.35em 0;
+    font-size: 1.15em;
+    text-align: left;
+}
+
+#levels li::marker { color: var(--red); }
+
+#levels a, .lesson-page a { color: var(--red); text-decoration: none; }
+#levels a:hover, .lesson-page a:hover { text-decoration: underline; }
+
+/* grade pages */
+
+.lesson-page {
+    max-width: 38em;
+    margin: 2em auto 3em auto;
+}
+
+.lesson-page h3 {
+    margin: 1.6em 0 0.3em 0;
+    font-size: 1.35em;
+    font-weight: normal;
+    border-bottom: 1px solid var(--rule);
+}
+
+.lesson-page p { width: auto; text-indent: 0; margin: 0.8em 0; }
+.lesson-page .soon { font-style: italic; opacity: 0.7; }
+
+.back { text-align: center; margin-bottom: 3em; }
+
+@media (max-width: 767px) {
+    #title-mascot { right: -3.6em; height: 5.2em; }
+    #title-wrap { margin-right: 3.6em; }
+}
