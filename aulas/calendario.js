@@ -68,8 +68,7 @@
     function build(root) {
         var html = '<div class="cal-legend">' +
             '<span class="cal-key aula"></span> Aula ' +
-            '<span class="cal-key atividade"></span> Atividade ' +
-            '<span class="cal-key feriado"></span> Feriado</div><div class="cal-grid">';
+            '<span class="cal-key atividade"></span> Atividade</div><div class="cal-grid">';
         var y = START.getFullYear(), m = START.getMonth();
         while (new Date(y, m, 1) <= END) {
             var first = new Date(y, m, 1).getDay();
