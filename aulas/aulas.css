@@ -1,10 +1,67 @@
-/* Title: site's own Garamond styling (from main.css), just larger */
+/* Aulas — visual inspirado no blog do NUR: papel creme, blocos de cor chapados,
+   etiquetas preto-e-branco, filetes finos e rótulos em caixa-alta. O texto continua
+   em Garamond (fonte do site); só os rótulos usam Libre Franklin (licença OFL). */
+
+@font-face { font-family: 'Libre Franklin'; font-weight: 400; src: url('fonts/LibreFranklin-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 700; src: url('fonts/LibreFranklin-700.woff2') format('woff2'); font-display: swap; }
+
+/* ---------- cores ---------- */
+
+html {
+    --a-paper: #fff7f4;
+    --a-raised: #fffbf9;
+    --a-ink: #171016;
+    --a-soft: #5c5359;
+    --a-line: #e6dbd5;
+    --a-line-strong: #cdbdb6;
+    --a-gold: #c8921a;
+
+    /* os três tons dos cartões do NUR */
+    --t-a: #cee0dc;  --t-a-ink: #171016;
+    --t-b: #363b8f;  --t-b-ink: #ffffff;
+    --t-c: #f4d06f;  --t-c-ink: #171016;
+
+    /* Aula = azul-marinho, Atividade = amarelo */
+    --c-aula: var(--t-b);  --c-aula-ink: var(--t-b-ink);
+    --c-ativ: var(--t-c);  --c-ativ-ink: var(--t-c-ink);
+
+    --a-label: 'Libre Franklin', Arial, sans-serif;
+}
+
+html[data-theme="dark"] {
+    --a-paper: #171016;
+    --a-raised: #1f1720;
+    --a-ink: #f3ece7;
+    --a-soft: #b7adb2;
+    --a-line: #352b32;
+    --a-line-strong: #4a3d45;
+    --a-gold: #d4b04c;
+
+    --t-a: #202e2a;  --t-a-ink: #f3ece7;
+    --t-b: #23285f;  --t-b-ink: #f3ece7;
+    --t-c: #3d3316;  --t-c-ink: #f3ece7;
+
+    /* no escuro: Aula = verde, Atividade = roxo */
+    --c-aula: #5f8a4c;  --c-aula-ink: #ffffff;
+    --c-ativ: #8b6bbf;  --c-ativ-ink: #ffffff;
+}
+
+body {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 1.2em 0 0 0;
+    background: var(--a-paper);
+    color: var(--a-ink);
+}
+body .lesson-page, body #levels { box-sizing: border-box; }
+
+/* ---------- cabeçalho (título + mago) ---------- */
+
 #pre-author { font-size: clamp(2em, 9vw, 4.2em); }
 #author { font-size: clamp(1.2em, 5.2vw, 2.4em); margin-top: 0.1em; white-space: nowrap; }
 
-/* Aulas: complements ../notas/main.css */
-
-#title-wrap { margin-top: 1.2em; margin-right: auto; }
+#title-wrap { margin-top: 1.2em; margin-right: auto; max-width: 100%; }
 
 #title-mascot {
     top: 50%;
@@ -13,181 +70,309 @@
     height: clamp(5em, 20vw, 8.5em);
 }
 
-#title-wrap { max-width: 100%; }
+.ornament { display: none; }
 
-#lesson-title {
-    margin: 0.2em 0 0 0;
-    font-size: 1.5em;
-    font-weight: normal;
-    text-align: center;
-    line-height: 1.2;
-    color: var(--red);
-}
-
-/* wiki-style list */
-
-#levels {
-    max-width: 38em;
-    margin: 2em auto 3em auto;
-    padding: 0;
-}
-
-#levels h3 {
-    margin: 1.6em 0 0.3em 0;
-    padding-bottom: 0.15em;
-    font-size: 1.35em;
-    font-weight: normal;
-    text-align: left;
-    border-bottom: 1px solid var(--rule);
-}
-
-#levels ul {
-    margin: 0.6em 0 0 0;
-    padding-left: 1.4em;
-    list-style: square;
-}
-
-#levels li {
-    margin: 0.35em 0;
-    font-size: 1.15em;
-    text-align: left;
-}
-
-#levels li::marker { color: var(--red); }
-
-#levels a, .lesson-page a { color: var(--red); text-decoration: none; }
-#levels a:hover, .lesson-page a:hover { text-decoration: underline; }
-
-/* grade pages */
-
-.lesson-page {
-    max-width: 38em;
-    margin: 2em auto 3em auto;
-}
-
-.lesson-page h3 {
-    margin: 1.6em 0 0.3em 0;
-    font-size: 1.35em;
-    font-weight: normal;
-    border-bottom: 1px solid var(--rule);
-}
-
-.lesson-page p { width: auto; text-indent: 0; margin: 0.8em 0; }
-.lesson-page .soon { font-style: italic; opacity: 0.7; }
-
-/* calendar */
-
-.calendar { max-width: 38em; margin: 1em auto 3em auto; }
-
-.cal-legend {
+/* "Fundamental | 6º ano" como as etiquetas dos cursos do NUR */
+.turma {
     display: flex;
     justify-content: center;
-    gap: 1.8em;
-    margin-bottom: 1.4em;
-    font-style: italic;
+    margin: 2em 0 0 0;
+    padding: 0;
 }
-.cal-key {
+.list-heading {
+    margin: 2.2em 0 0 0;
+    text-align: center;
+    font-family: var(--a-label);
+    font-variant: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    opacity: 0.7;
+}
+
+/* ---------- peças comuns ---------- */
+
+.tag-dark, .tag-light {
     display: inline-block;
-    width: 0.8em;
-    height: 0.8em;
-    margin-right: 0.4em;
-    vertical-align: -0.05em;
-    border-radius: 50%;
+    font-family: var(--a-label);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding: 6px 12px;
+}
+.tag-dark  { background: #000; color: #fff; }
+.tag-light { background: var(--a-paper); color: var(--a-ink); }
+html[data-theme="dark"] .tag-dark { background: #000; }
+
+.section-label {
+    font-family: var(--a-label);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--a-line);
+}
+
+.lesson-page {
+    max-width: 72rem;
+    margin: 2.2rem auto 3rem auto;
+    padding: 0 clamp(16px, 4vw, 40px);
+}
+.lesson-page h3 { display: none; } /* os rótulos agora vêm da própria agenda */
+
+.read-more {
+    font-family: var(--a-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.back {
+    text-align: center;
+    margin: 0 0 3em 0;
+    font-family: var(--a-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.back a { color: inherit; text-decoration: none; }
+.back a:hover { text-decoration: underline; }
+
+/* ---------- agenda: calendário + entradas ---------- */
+
+.agenda {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.6rem;
+}
+@media (min-width: 900px) {
+    .agenda {
+        grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
+        gap: 3.5rem;
+        align-items: start;
+    }
+    .cal-col { position: sticky; top: 1.5rem; }
+}
+
+.cal-head {
+    display: grid;
+    grid-template-columns: 3rem 1fr 3rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.cal-title {
+    text-align: center;
+    font-size: 1.7rem;
+    line-height: 1.1;
+}
+.cal-title small {
+    display: block;
+    margin-top: 0.2em;
+    font-family: var(--a-label);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    opacity: 0.65;
+}
+.cal-nav {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    font: inherit;
+    font-size: 1.2rem;
+    color: var(--a-ink);
+    background: transparent;
+    border: 1px solid var(--a-ink);
+    border-radius: 0;
+    cursor: pointer;
+}
+.cal-nav:hover:not(:disabled) { background: var(--a-ink); color: var(--a-paper); }
+.cal-nav:disabled { opacity: 0.25; cursor: default; }
+
+.cal-dow {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    padding-bottom: 0.5rem;
+    font-family: var(--a-label);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    opacity: 0.65;
 }
 
 .cal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11.5em, 1fr));
-    gap: 1.2em;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--a-line);
+    border: 1px solid var(--a-line);
 }
-
-.cal-month {
+.cal-cell {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
     margin: 0;
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    padding: 0.6em 0.8em 0.8em 0.8em;
-    background: var(--lightblue);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    font-size: 0.95em;
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: var(--a-paper);
+    color: var(--a-ink);
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    text-align: left;
 }
-.cal-month thead th.cal-name {
-    padding: 0 0 0.4em 0;
-    font-size: 1.2em;
-    font-weight: normal;
-    font-style: italic;
-    text-align: center;
-    color: var(--red);
-    border-bottom: 1px solid var(--rule);
+.cal-cell.empty { background: var(--a-paper); opacity: 0.5; }
+.cal-cell .n { font-family: var(--a-label); font-size: 0.8rem; line-height: 1; }
+.cal-cell .t {
+    font-family: var(--a-label);
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.1;
 }
-.cal-month thead th.cal-name small { font-size: 0.7em; opacity: 0.7; margin-left: 0.3em; }
-.cal-month thead tr + tr th { padding-top: 0.5em; font-size: 0.8em; font-weight: normal; opacity: 0.6; }
-.cal-month td { text-align: center; padding: 0.1em 0; height: 1.9em; }
-.cal-month td span {
-    display: inline-block;
-    width: 1.7em;
-    height: 1.7em;
-    line-height: 1.7em;
-    border-radius: 50%;
-}
-.cal-month td.aula span,
-.cal-month td.atividade span { color: var(--pale); font-weight: bold; }
-.cal-month td.aula span, .cal-key.aula { background: var(--red); }
-.cal-month td.atividade span, .cal-key.atividade { background: var(--blue); }
-.cal-month td a { text-decoration: none; color: inherit; }
-.cal-month td.feriado span { box-shadow: inset 0 0 0 2px var(--gold); font-style: italic; }
-.cal-key.feriado { background: transparent; box-shadow: inset 0 0 0 2px var(--gold); }
-.lesson.feriado { border-left-color: var(--gold); opacity: 0.8; }
-.lesson.feriado .lesson-title { font-style: italic; }
-html { --gold: #b8860b; }
-html[data-theme="dark"] { --gold: #d4b04c; }
-.cal-month td a:hover span { outline: 2px solid var(--rule); outline-offset: 1px; }
 
-/* dark theme: green for aula, purple for atividade */
-html[data-theme="dark"] .cal-month td.aula span,
-html[data-theme="dark"] .cal-key.aula,
-html[data-theme="dark"] .lesson.aula { background-color: #5f8a4c; }
-html[data-theme="dark"] .cal-month td.atividade span,
-html[data-theme="dark"] .cal-key.atividade { background: #8b6bbf; }
-html[data-theme="dark"] .lesson.atividade { border-left-color: #8b6bbf; }
-html[data-theme="dark"] .lesson.aula { border-left-color: #7da06a; background-color: transparent; }
-html[data-theme="dark"] .cal-month td.aula span,
-html[data-theme="dark"] .cal-month td.atividade span { color: #fff; }
+button.cal-cell { cursor: pointer; }
+.cal-cell.aula     { background: var(--c-aula); color: var(--c-aula-ink); }
+.cal-cell.atividade{ background: var(--c-ativ); color: var(--c-ativ-ink); }
+.cal-cell.aula .n, .cal-cell.atividade .n { font-weight: 700; }
+button.cal-cell:hover { filter: brightness(1.1); }
 
-/* per-day list */
-.lessons { margin-top: 0.5em; }
-.lesson {
+/* feriado: barra dourada embaixo da célula */
+.cal-cell.feriado-dia { box-shadow: inset 0 -4px 0 var(--a-gold); }
+.cal-cell.feriado { background: var(--a-paper); color: var(--a-ink); }
+.cal-cell.feriado .t { opacity: 0.7; }
+
+.cal-cell.today .n {
+    background: var(--a-ink);
+    color: var(--a-paper);
+    padding: 2px 4px;
+    margin: -2px 0 0 -3px;
+}
+.cal-cell.is-selected {
+    outline: 2px solid var(--a-ink);
+    outline-offset: -2px;
+    z-index: 1;
+}
+.cal-cell:focus-visible, .cal-nav:focus-visible { outline: 2px solid var(--a-ink); outline-offset: 2px; z-index: 2; }
+
+/* ---------- entradas (cartões) ---------- */
+
+.cards {
     display: grid;
-    grid-template-columns: 8.5em 6em 1fr auto;
-    gap: 0.2em 0.8em;
-    align-items: baseline;
-    padding: 0.5em 0 0.5em 0.8em;
-    border-left: 3px solid var(--red);
-    border-bottom: 1px dotted var(--rule);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.4rem;
 }
-.lesson.atividade { border-left-color: var(--blue); }
-.lesson:target { background: var(--lightblue); }
-.lesson-date { font-style: italic; }
-.lesson-kind { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
-.lesson-link em { opacity: 0.65; }
-@media (max-width: 767px) {
-    .lesson { grid-template-columns: 1fr auto; }
-    .lesson-title { grid-column: 1 / -1; order: 3; }
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--t-a);
+    color: var(--t-a-ink);
+    scroll-margin: 1rem;
 }
+.card.aula      { background: var(--t-b); color: var(--t-b-ink); }
+.card.atividade { background: var(--t-c); color: var(--t-c-ink); }
+.card.feriado   { background: transparent; color: var(--a-ink); box-shadow: inset 0 0 0 1px var(--a-line-strong); }
+html[data-theme="dark"] .card.aula      { background: #243a20; color: #f3ece7; }
+html[data-theme="dark"] .card.atividade { background: #2c2245; color: #f3ece7; }
 
-.back { text-align: center; margin-bottom: 3em; }
+.card.is-selected { outline: 3px solid var(--a-ink); outline-offset: 3px; }
+
+.card-tags { display: flex; }
+.card-body { padding: 1.3rem 1.4rem 1.1rem 1.4rem; flex: 1; }
+.card-body h4:not(#author):not(.subtitle) {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.25;
+    text-align: left;
+}
+.card-body h4:not(#author):not(.subtitle)::before { content: none; }
+.card-body p { margin: 0.6em 0 0 0; width: auto; text-indent: 0; font-size: 1rem; }
+.card-byline {
+    margin-top: 0.9rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid currentColor;
+    font-family: var(--a-label);
+    font-weight: 700;
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+.card-foot { display: flex; justify-content: flex-end; padding: 0 1.4rem 1.1rem 1.4rem; }
+.card-foot a { color: inherit; text-decoration: none; }
+.card-foot a:hover { text-decoration: underline; }
+.card-foot .soon { font-family: var(--a-label); font-size: 0.75rem; font-style: italic; opacity: 0.7; }
+
+/* ---------- página inicial das turmas ---------- */
+
+#levels {
+    max-width: 72rem;
+    margin: 2.2rem auto 3rem auto;
+    padding: 0 clamp(16px, 4vw, 40px);
+}
+#levels h3 {
+    margin: 2.4rem 0 1.2rem 0;
+    padding: 0 0 0.9rem 0;
+    font-family: var(--a-label);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid var(--a-line);
+}
+#levels h3:first-child { margin-top: 0; }
+#levels ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+#levels li { margin: 0; padding: 0; font-size: 1rem; }
+#levels li a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 11rem;
+    padding: 1.4rem;
+    color: var(--t-a-ink);
+    background: var(--t-a);
+    text-decoration: none;
+}
+#levels li:nth-child(3n+2) a { background: var(--t-b); color: var(--t-b-ink); }
+#levels li:nth-child(3n+3) a { background: var(--t-c); color: var(--t-c-ink); }
+#levels li a::before {
+    content: attr(data-etapa);
+    align-self: flex-start;
+    margin: -1.4rem 0 0 -1.4rem;
+    padding: 6px 12px;
+    background: #000;
+    color: #fff;
+    font-family: var(--a-label);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+}
+#levels li a::after {
+    content: 'Ver aulas →';
+    align-self: flex-end;
+    font-family: var(--a-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+#levels li a:hover { filter: brightness(1.06); }
+.turma-nome { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+
+/* ---------- celular ---------- */
 
 @media (max-width: 767px) {
-    /* leave room on the right for the mascot, which sits beside the title */
-    #title-wrap { margin-right: calc(clamp(5em, 20vw, 8.5em) * 0.6 + 0.6em); margin-left: 0.6em; }
-    .lesson-page, #levels, .calendar { padding: 0 0.2em; }
-    #title-wrap { margin-top: 3.2em; }
-    .cal-grid { grid-template-columns: 1fr; gap: 0.9em; }
-    .cal-month { padding: 0.5em 0.7em 0.7em 0.7em; font-size: 1em; }
-    .cal-month td { height: 2.1em; }
-    .cal-month td span { width: 1.9em; height: 1.9em; line-height: 1.9em; }
-    .cal-legend { margin-bottom: 1em; }
-    .lesson { padding-left: 0.6em; }
+    /* deixa espaço à direita para o mago, que fica ao lado do título */
+    #title-wrap { margin-top: 3.2em; margin-right: calc(clamp(5em, 20vw, 8.5em) * 0.6 + 0.6em); margin-left: 0.6em; }
+    .cal-title { font-size: 1.45rem; }
+    .cal-cell { padding: 4px 4px; }
+    .cal-cell .n { font-size: 0.75rem; }
+    .cal-cell .t { font-size: 0.46rem; }
+    .cards { grid-template-columns: 1fr; gap: 1.1rem; }
 }
-@media (min-width: 560px) and (max-width: 767px) { .cal-grid { grid-template-columns: repeat(2, 1fr); } }
