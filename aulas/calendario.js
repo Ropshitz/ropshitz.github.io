@@ -26,7 +26,7 @@
         while (new Date(y, m, 1) <= END) {
             var first = new Date(y, m, 1).getDay();
             var days = new Date(y, m + 1, 0).getDate();
-            html += '<table class="cal-month"><caption>' + MONTHS[m] + ' ' + y + '</caption><thead><tr>';
+            html += '<table class="cal-month"><thead><tr><th class="cal-name" colspan="7">' + MONTHS[m] + '<small>' + y + '</small></th></tr><tr>';
             WEEKDAYS.forEach(function (w) { html += '<th>' + w + '</th>'; });
             html += '</tr></thead><tbody><tr>';
             var col = 0, i;
@@ -35,7 +35,7 @@
                 if (col === 7) { html += '</tr><tr>'; col = 0; }
                 var k = kinds[y + '-' + m + '-' + day];
                 html += k
-                    ? '<td class="' + k + '" title="' + LABEL[k] + '">' + day + '</td>'
+                    ? '<td class="' + k + '" title="' + LABEL[k] + '"><span>' + day + '</span></td>'
                     : '<td>' + day + '</td>';
             }
             for (; col < 7; col++) html += '<td></td>';
