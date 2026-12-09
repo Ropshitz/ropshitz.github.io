@@ -1,10 +1,10 @@
-// Transição de páginas "portas" (como no blog do NUR): duas portas coloridas fecham
-// cobrindo a tela, a página muda por baixo, e elas abrem revelando a nova página.
-// Também vale para a troca de tema claro/escuro. As portas são pseudo-elementos do <html>
-// (ver aulas.css), então não precisam de HTML extra. Respeita "reduzir movimento".
+// Transição "cortina" (portas) como no blog do NUR: duas cortinas coloridas deslizam das
+// bordas e se fecham no meio cobrindo a tela; a página muda por baixo (nova página ou troca
+// de tema) e as cortinas se abrem revelando o resultado. Respeita "reduzir movimento".
 (function () {
     var root = document.documentElement;
-    var CLOSE_MS = 600, HOLD_MS = 150, MAX_AGE_MS = 6000;
+    var MS = 600, HOLD = 150, MAX_AGE = 6000;
+    var EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
     var COLORS = ['var(--t-a)', 'var(--t-b)', 'var(--t-c)'];
     var last = -1;
 
@@ -17,75 +17,98 @@
         last = i;
         return COLORS[i];
     }
-    function shut(color) {
-        root.style.setProperty('--door-color', color);
-        root.classList.add('doors-shut');
+
+    // as duas cortinas (ficam sempre no DOM, fora da tela)
+    var wrap = document.createElement('div');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;pointer-events:none;overflow:hidden';
+    var left = document.createElement('div'), right = document.createElement('div');
+    [left, right].forEach(function (d) {
+        d.style.cssText = 'width:50%;height:100%;will-change:transform';
+        wrap.appendChild(d);
+    });
+    left.style.transform = 'translateX(-100%)';
+    right.style.transform = 'translateX(100%)';
+    root.appendChild(wrap);
+
+    function paint(color) { left.style.background = right.style.background = color; }
+    function anim(el, from, to) {
+        return el.animate([{ transform: 'translateX(' + from + ')' }, { transform: 'translateX(' + to + ')' }],
+            { duration: MS, easing: EASE, fill: 'forwards' });
     }
+    // fecha: as cortinas entram pelas bordas até se encontrarem no meio
+    function close(color) {
+        paint(color);
+        var a = anim(left, '-100%', '0%'), b = anim(right, '100%', '0%');
+        return Promise.all([a.finished, b.finished]);
+    }
+    // abre: as cortinas voltam para as bordas
     function open() {
-        setTimeout(function () { root.classList.remove('doors-shut'); }, HOLD_MS);
+        return new Promise(function (resolve) {
+            setTimeout(function () {
+                var a = anim(left, '0%', '-100%'), b = anim(right, '0%', '100%');
+                Promise.all([a.finished, b.finished]).then(resolve);
+            }, HOLD);
+        });
+    }
+    function setShut(color) {
+        paint(color);
+        left.style.transform = right.style.transform = 'translateX(0)';
     }
 
-    // chegada: se viemos de um clique nosso, a página já nasce com as portas fechadas e abre
+    // chegada: se viemos de um clique nosso, a página nasce com as cortinas fechadas e abre
     var arrived = false;
     try {
         var raw = sessionStorage.getItem('doors');
         sessionStorage.removeItem('doors');
         if (raw && !reduced()) {
             var p = JSON.parse(raw);
-            if (Date.now() - p.t < MAX_AGE_MS) {
-                root.style.setProperty('--door-color', p.c);
-                root.classList.add('doors-shut', 'doors-instant');
-                arrived = true;
-            }
+            if (Date.now() - p.t < MAX_AGE) { setShut(p.c); arrived = true; }
         }
     } catch (e) {}
 
     function reveal() {
         if (!arrived) return;
         arrived = false;
-        requestAnimationFrame(function () {
-            root.classList.remove('doors-instant');
-            void root.offsetWidth;          // fixa o estado "fechado" antes de animar
-            open();
-        });
+        requestAnimationFrame(function () { open(); });
     }
     window.addEventListener('load', reveal);
-    setTimeout(reveal, 2500);               // segurança: nunca deixa a tela coberta
+    setTimeout(reveal, 2500); // segurança: nunca deixa a tela coberta
 
-    // voltar/avançar do navegador restaura a página do cache já com as portas fechadas
+    // voltar/avançar do navegador pode restaurar a página já coberta
     window.addEventListener('pageshow', function (e) {
-        if (e.persisted) { root.classList.remove('doors-instant'); root.classList.remove('doors-shut'); }
+        if (e.persisted) {
+            left.getAnimations().concat(right.getAnimations()).forEach(function (a) { a.cancel(); });
+            left.style.transform = 'translateX(-100%)';
+            right.style.transform = 'translateX(100%)';
+        }
     });
 
-    // saída: ao clicar em um link interno, fecha as portas e então navega
+    // saída: ao clicar em um link interno, fecha as cortinas e então navega
     document.addEventListener('click', function (e) {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
         if (a.origin !== location.origin) return;
         if (a.pathname === location.pathname && a.search === location.search) return; // âncora na mesma página
-        if (reduced()) return;
+        if (reduced() || !left.animate) return;
         e.preventDefault();
         var color = pickColor();
-        shut(color);
         try { sessionStorage.setItem('doors', JSON.stringify({ c: color, t: Date.now() })); } catch (err) {}
-        setTimeout(function () { location.href = a.href; }, CLOSE_MS);
+        close(color).then(function () { location.href = a.href; });
     });
 
-    // troca de tema: as portas cobrem a tela, o tema muda por baixo, as portas abrem
+    // troca de tema: as cortinas fecham, o tema muda por baixo, as cortinas abrem
     var redo = false;
     document.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('[data-theme-set]');
-        if (!b || redo || reduced()) return;
+        if (!b || redo || reduced() || !left.animate) return;
         if (root.dataset.theme === b.getAttribute('data-theme-set')) return;
         e.stopImmediatePropagation();
         e.preventDefault();
-        shut(pickColor());
-        setTimeout(function () {
-            redo = true;
-            b.click();
-            redo = false;
-            open();
-        }, CLOSE_MS);
+        close(pickColor()).then(function () {
+            redo = true; b.click(); redo = false;
+            return open();
+        });
     }, true);
 })();
