@@ -20,6 +20,13 @@
         <link rel="stylesheet" href="aulas.css">
         <link rel="icon" type="image/png" href="favicon.png"/>
         <script src="../notas/script.js"></script>
+        <script>
+            // Conteúdo de cada dia (segunda-feira): preencha o link do vídeo ou da atividade.
+            // Exemplo: '2026-02-02': { titulo: 'O que é filosofia?', video: 'https://youtu.be/...' },
+            //          '2026-02-09': { titulo: 'Atividade 1', atividade: 'https://...' },
+            window.CONTEUDO = {
+            };
+        </script>
         <script src="calendario.js"></script>
     </head>
     <body>
@@ -42,12 +49,10 @@
         <p class="list-heading">Ensino Médio · 1ª série</p>
         <p class="ornament">❦</p>
         <div class="lesson-page">
-            <h3>Vídeos</h3>
-            <p class="soon">Em breve.</p>
-            <h3>Atividades</h3>
-            <p class="soon">Em breve.</p>
             <h3>Calendário</h3>
             <div class="calendar"></div>
+            <h3>Aulas e atividades</h3>
+            <div class="lessons"></div>
         </div>
         <p class="back"><a href="./">← Todas as turmas</a></p>
     </body>

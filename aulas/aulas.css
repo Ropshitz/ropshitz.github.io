@@ -127,6 +127,40 @@
 .cal-month td.atividade span { color: var(--pale); font-weight: bold; }
 .cal-month td.aula span, .cal-key.aula { background: var(--red); }
 .cal-month td.atividade span, .cal-key.atividade { background: var(--blue); }
+.cal-month td a { text-decoration: none; }
+.cal-month td a:hover span { outline: 2px solid var(--rule); outline-offset: 1px; }
+
+/* dark theme: green for aula, purple for atividade */
+html[data-theme="dark"] .cal-month td.aula span,
+html[data-theme="dark"] .cal-key.aula,
+html[data-theme="dark"] .lesson.aula { background-color: #5f8a4c; }
+html[data-theme="dark"] .cal-month td.atividade span,
+html[data-theme="dark"] .cal-key.atividade { background: #8b6bbf; }
+html[data-theme="dark"] .lesson.atividade { border-left-color: #8b6bbf; }
+html[data-theme="dark"] .lesson.aula { border-left-color: #7da06a; background-color: transparent; }
+html[data-theme="dark"] .cal-month td.aula span,
+html[data-theme="dark"] .cal-month td.atividade span { color: #fff; }
+
+/* per-day list */
+.lessons { margin-top: 0.5em; }
+.lesson {
+    display: grid;
+    grid-template-columns: 8.5em 6em 1fr auto;
+    gap: 0.2em 0.8em;
+    align-items: baseline;
+    padding: 0.5em 0 0.5em 0.8em;
+    border-left: 3px solid var(--red);
+    border-bottom: 1px dotted var(--rule);
+}
+.lesson.atividade { border-left-color: var(--blue); }
+.lesson:target { background: var(--lightblue); }
+.lesson-date { font-style: italic; }
+.lesson-kind { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+.lesson-link em { opacity: 0.65; }
+@media (max-width: 767px) {
+    .lesson { grid-template-columns: 1fr auto; }
+    .lesson-title { grid-column: 1 / -1; order: 3; }
+}
 
 .back { text-align: center; margin-bottom: 3em; }
 
