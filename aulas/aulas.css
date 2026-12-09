@@ -8,15 +8,18 @@
     letter-spacing: 0.04em;
     line-height: 1.1;
 }
-#pre-author { font-size: 3.2em; }
-#author { font-size: 2.1em; margin-top: 0.15em; }
+#pre-author { font-size: clamp(2.8em, 13vw, 4.6em); }
+#author { font-size: clamp(1.5em, 6.2vw, 2.9em); margin-top: 0.12em; white-space: nowrap; }
 
 /* Aulas: complements ../notas/main.css */
 
+#title-wrap { margin-top: 1.2em; margin-right: auto; }
+
 #title-mascot {
     top: 50%;
-    right: -4.6em;
-    height: 6.5em;
+    right: -0.8em;
+    transform: translate(100%, -50%);
+    height: clamp(5em, 20vw, 8.5em);
 }
 
 #title-wrap { max-width: 100%; }
@@ -108,6 +111,7 @@
 }
 
 .cal-month {
+    margin: 0;
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
@@ -184,8 +188,15 @@ html[data-theme="dark"] .cal-month td.atividade span { color: #fff; }
 .back { text-align: center; margin-bottom: 3em; }
 
 @media (max-width: 767px) {
-    #title-mascot { right: -3.6em; height: 5.2em; }
-    #pre-author { font-size: 2.4em; }
-    #author { font-size: 1.6em; }
-    #title-wrap { margin-right: 3.6em; }
+    /* leave room on the right for the mascot, which sits beside the title */
+    #title-wrap { margin-right: calc(clamp(5em, 20vw, 8.5em) * 0.6 + 0.6em); margin-left: 0.6em; }
+    .lesson-page, #levels, .calendar { padding: 0 0.2em; }
+    #title-wrap { margin-top: 3.2em; }
+    .cal-grid { grid-template-columns: 1fr; gap: 0.9em; }
+    .cal-month { padding: 0.5em 0.7em 0.7em 0.7em; font-size: 1em; }
+    .cal-month td { height: 2.1em; }
+    .cal-month td span { width: 1.9em; height: 1.9em; line-height: 1.9em; }
+    .cal-legend { margin-bottom: 1em; }
+    .lesson { padding-left: 0.6em; }
 }
+@media (min-width: 560px) and (max-width: 767px) { .cal-grid { grid-template-columns: repeat(2, 1fr); } }
