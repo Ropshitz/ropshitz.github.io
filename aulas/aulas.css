@@ -1,3 +1,13 @@
+@font-face { font-family: 'adaxi'; src: url('fonts/ADAXI.woff2') format('woff2'), url('fonts/ADAXI.woff') format('woff'); }
+
+#author {
+    font-family: 'adaxi', 'Arno Pro', 'ap', Garamond, Georgia, serif;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 0.04em;
+    font-size: 1.6em;
+}
+
 /* Aulas: complements ../notas/main.css */
 
 #title-mascot {
@@ -127,7 +137,13 @@
 .cal-month td.atividade span { color: var(--pale); font-weight: bold; }
 .cal-month td.aula span, .cal-key.aula { background: var(--red); }
 .cal-month td.atividade span, .cal-key.atividade { background: var(--blue); }
-.cal-month td a { text-decoration: none; }
+.cal-month td a { text-decoration: none; color: inherit; }
+.cal-month td.feriado span { box-shadow: inset 0 0 0 2px var(--gold); font-style: italic; }
+.cal-key.feriado { background: transparent; box-shadow: inset 0 0 0 2px var(--gold); }
+.lesson.feriado { border-left-color: var(--gold); opacity: 0.8; }
+.lesson.feriado .lesson-title { font-style: italic; }
+html { --gold: #b8860b; }
+html[data-theme="dark"] { --gold: #d4b04c; }
 .cal-month td a:hover span { outline: 2px solid var(--rule); outline-offset: 1px; }
 
 /* dark theme: green for aula, purple for atividade */
