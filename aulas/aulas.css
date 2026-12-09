@@ -1,17 +1,6 @@
-@font-face { font-family: 'pixel'; src: url('fonts/PressStart2P.ttf') format('truetype'); font-display: swap; }
-
-#pre-author, #author {
-    font-family: 'pixel', 'Arno Pro', 'ap', Garamond, Georgia, serif;
-    font-variant: normal;
-    font-style: normal;
-    text-transform: none;
-    letter-spacing: 0;
-    font-variant-ligatures: none;
-    font-feature-settings: "liga" 0, "clig" 0;
-    line-height: 1.2;
-}
-#pre-author { font-size: clamp(1.4em, 6.4vw, 3.1em); }
-#author { font-size: clamp(0.85em, 3.4vw, 1.6em); margin-top: 0.9em; white-space: nowrap; }
+/* Title: site's own Garamond styling (from main.css), just larger */
+#pre-author { font-size: clamp(2em, 9vw, 4.2em); }
+#author { font-size: clamp(1.2em, 5.2vw, 2.4em); margin-top: 0.1em; white-space: nowrap; }
 
 /* Aulas: complements ../notas/main.css */
 
