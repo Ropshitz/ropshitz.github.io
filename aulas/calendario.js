@@ -5,8 +5,8 @@
 // Para mudar o período ou o primeiro tipo, edite as constantes abaixo.
 // Para colocar o vídeo/atividade de cada dia, veja window.CONTEUDO em cada página de turma.
 (function () {
-    var START = new Date(2026, 1, 2);   // primeira segunda-feira: 2 de fevereiro de 2026
-    var END = new Date(2026, 11, 31);   // último dia exibido
+    var START = new Date(2027, 1, 1);   // primeira segunda-feira: 1º de fevereiro de 2027
+    var END = new Date(2027, 11, 31);   // último dia exibido
     var FIRST = 'aula';                 // 'aula' ou 'atividade'
 
     var MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho',
@@ -14,11 +14,11 @@
     var DOW = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
     var LABEL = { aula: 'Aula', atividade: 'Atividade', feriado: 'Feriado' };
 
-    // feriados nacionais de 2026 (e Carnaval) -- chave "mês-dia", mês de 1 a 12
+    // feriados nacionais de 2027 (e Carnaval) -- chave "mês-dia", mês de 1 a 12
     var HOLIDAYS = {
-        '1-1': 'Confraternização Universal', '2-16': 'Carnaval', '2-17': 'Carnaval',
-        '4-3': 'Sexta-feira Santa', '4-21': 'Tiradentes', '5-1': 'Dia do Trabalho',
-        '6-4': 'Corpus Christi', '9-7': 'Independência do Brasil',
+        '1-1': 'Confraternização Universal', '2-8': 'Carnaval', '2-9': 'Carnaval',
+        '3-26': 'Sexta-feira Santa', '4-21': 'Tiradentes', '5-1': 'Dia do Trabalho',
+        '5-27': 'Corpus Christi', '9-7': 'Independência do Brasil',
         '10-12': 'Nossa Senhora Aparecida', '11-2': 'Finados',
         '11-15': 'Proclamação da República', '11-20': 'Consciência Negra',
         '12-25': 'Natal'
@@ -89,6 +89,31 @@
             return '<div class="' + cls + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + inner + '</div>';
         }
 
+        // link do YouTube vira player dentro do cartão
+        function player(url) {
+            var yt = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/.exec(url || '');
+            if (yt) {
+                return '<div class="card-video"><iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] +
+                    '" title="Vídeo da aula" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+            }
+            if (/\.(mp4|webm)$/i.test(url || '')) {
+                return '<div class="card-video"><video src="' + esc(url) + '" controls preload="metadata"></video></div>';
+            }
+            if (!url) return '<div class="card-video is-empty"><span>Vídeo em breve</span></div>';
+            return '';
+        }
+
+        function recs(list) {
+            if (!list || !list.length) return '';
+            return '<div class="card-recs"><h5>Recomendações</h5><ul>' + list.map(function (r) {
+                var name = esc(r.titulo);
+                if (r.link) name = '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + name + ' →</a>';
+                return '<li>' + (r.imagem ? '<img src="' + esc(r.imagem) + '" alt="Capa: ' + esc(r.titulo) + '" loading="lazy">' : '') +
+                    '<div><span class="rec-tipo">' + esc(r.tipo) + '</span><strong>' + name + '</strong>' +
+                    (r.texto ? '<span>' + esc(r.texto) + '</span>' : '') + '</div></li>';
+            }).join('') + '</ul></div>';
+        }
+
         function card(l) {
             var info = data[l.key] || {};
             var date = l.d + ' de ' + MONTHS[l.m].toLowerCase();
@@ -101,17 +126,23 @@
             }
             var link = l.kind === 'aula' ? info.video : info.atividade;
             var title = info.titulo || (l.kind === 'aula' ? 'Vídeo da aula' : 'Atividade da semana');
-            var verb = l.kind === 'aula' ? 'Assistir ao vídeo →' : 'Fazer a atividade →';
+            var video = l.kind === 'aula' ? player(info.video) : '';
+            // se o vídeo já aparece no cartão, não precisa de botão
+            var foot = video ? '' :
+                '<div class="card-foot">' +
+                (link ? '<a class="read-more" href="' + esc(link) + '" target="_blank" rel="noopener">' +
+                        (l.kind === 'aula' ? 'Assistir ao vídeo →' : 'Fazer a atividade →') + '</a>'
+                      : '<span class="soon">Em breve</span>') +
+                '</div>';
             return '<article class="card ' + l.kind + sc + '" id="dia-' + l.key + '">' +
                 '<div class="card-tags"><span class="tag-dark">' + LABEL[l.kind] + ' ' + l.num + '</span>' +
                 '<span class="tag-light">' + date + '</span></div>' +
+                video +
                 '<div class="card-body"><h4>' + esc(title) + '</h4>' +
                 (info.texto ? '<p>' + esc(info.texto) + '</p>' : '') +
+                recs(info.recomendacoes) +
                 '<div class="card-byline">Segunda-feira</div></div>' +
-                '<div class="card-foot">' +
-                (link ? '<a class="read-more" href="' + esc(link) + '" target="_blank" rel="noopener">' + verb + '</a>'
-                      : '<span class="soon">Em breve</span>') +
-                '</div></article>';
+                foot + '</article>';
         }
 
         function render(scroll) {

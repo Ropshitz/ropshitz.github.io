@@ -17,18 +17,25 @@
         </script>
         <link rel="stylesheet" href="../notas/main.css">
         <link rel="stylesheet" href="../notas/desktop.css">
-        <link rel="stylesheet" href="aulas.css?v=20261213">
+        <link rel="stylesheet" href="aulas.css?v=20261214">
         <link rel="icon" type="image/png" href="favicon.png"/>
-        <script src="transicao.js?v=20261213"></script>
+        <script src="transicao.js?v=20261214"></script>
         <script src="../notas/script.js"></script>
         <script>
             // Conteúdo de cada dia (segunda-feira): preencha o link do vídeo ou da atividade.
-            // Exemplo: '2026-02-02': { titulo: 'O que é filosofia?', video: 'https://youtu.be/...' },
-            //          '2026-02-09': { titulo: 'Atividade 1', atividade: 'https://...' },
+            // Exemplo: '2027-02-01': { titulo: 'O que é filosofia?', video: 'https://youtu.be/...' },
+            //          '2027-02-15': { titulo: 'Atividade 1', atividade: 'https://...' },
             window.CONTEUDO = {
+                '2027-02-01': {
+                    // video: 'https://youtu.be/...',   <- cole aqui o link; o vídeo aparece no cartão
+                    recomendacoes: [
+                        { tipo: 'Livro', titulo: 'Mitologia Grega, Vol. I', texto: 'Junito de Souza Brandão (Editora Vozes)', imagem: 'img/rec-livro-6ano.avif' },
+                        { tipo: 'Podcast', titulo: 'Noites Gregas', texto: 'Com o Professor Doutor Cláudio Moreno e o jornalista Filipe Speck', link: 'https://noitesgregas.com.br' }
+                    ]
+                },
             };
         </script>
-        <script src="calendario.js?v=20261213"></script>
+        <script src="calendario.js?v=20261214"></script>
     </head>
     <body>
         <div id="theme-toggle" role="group" aria-label="Tema">
@@ -52,5 +59,6 @@
             <div class="agenda"></div>
         </div>
         <p class="back"><a href="./">← Todas as turmas</a></p>
+        <p class="creditos">Vídeos produzidos no DaVinci Resolve · Animações feitas com Manim, biblioteca do Python</p>
     </body>
 </html>

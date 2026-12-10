@@ -402,3 +402,20 @@ button.cal-cell:hover { filter: brightness(1.1); }
     .cards { grid-template-columns: 1fr; gap: 1.1rem; }
 }
 
+
+/* ---------- vídeo e recomendações dentro do cartão ---------- */
+
+.card-video { aspect-ratio: 16 / 9; background: #000; }
+.card-video iframe, .card-video video { width: 100%; height: 100%; border: 0; display: block; }
+.card-video.is-empty { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--a-label); font-size: 0.75rem; font-style: italic; }
+
+.card-recs { margin-top: 1.1rem; }
+.card-recs h5 { margin: 0 0 0.7rem 0; font-family: var(--a-label); font-size: 0.72rem; font-weight: 700; font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; }
+.card-recs ul { margin: 0; padding: 0; list-style: none; }
+.card-recs li { display: flex; gap: 0.9rem; margin: 0 0 0.9rem 0; padding: 0; font-size: 1rem; line-height: 1.3; }
+.card-recs img { width: 5.5rem; height: auto; align-self: flex-start; flex: none; }
+.card-recs li div { display: flex; flex-direction: column; gap: 0.2rem; }
+.card-recs a { color: inherit; }
+.rec-tipo { font-family: var(--a-label); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
+
+.creditos { width: auto; margin: 0 auto 3em auto; padding: 0 16px; text-align: center; text-indent: 0; font-family: var(--a-label); font-size: 0.72rem; opacity: 0.75; }
