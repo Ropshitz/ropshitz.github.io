@@ -419,3 +419,12 @@ button.cal-cell:hover { filter: brightness(1.1); }
 .rec-tipo { font-family: var(--a-label); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
 
 .creditos { width: auto; margin: 0 auto 3em auto; padding: 0 16px; text-align: center; text-indent: 0; font-family: var(--a-label); font-size: 0.72rem; opacity: 0.75; }
+
+.card-maps figure { margin: 0 0 0.9rem 0; padding: 0; width: auto; }
+.card-maps a { display: block; }
+.card-maps img { width: 100%; height: auto; display: block; }
+.card-maps figcaption { margin-top: 0.35rem; font-family: var(--a-label); font-size: 0.72rem; text-align: left; }
+.card-refs li { display: block; margin-bottom: 0.4rem; }
+
+/* o card cheio não estica os vizinhos */
+.cards { align-items: start; }

@@ -17,9 +17,9 @@
         </script>
         <link rel="stylesheet" href="../notas/main.css">
         <link rel="stylesheet" href="../notas/desktop.css">
-        <link rel="stylesheet" href="aulas.css?v=20261214">
+        <link rel="stylesheet" href="aulas.css?v=20261215">
         <link rel="icon" type="image/png" href="favicon.png"/>
-        <script src="transicao.js?v=20261214"></script>
+        <script src="transicao.js?v=20261215"></script>
         <script src="../notas/script.js"></script>
         <script>
             // Conteúdo de cada dia (segunda-feira): preencha o link do vídeo ou da atividade.
@@ -28,6 +28,15 @@
             window.CONTEUDO = {
                 '2027-02-01': {
                     // video: 'https://youtu.be/...',   <- cole aqui o link; o vídeo aparece no cartão
+                    mapas: [
+                        { imagem: 'img/mapa-europa.png', legenda: 'A Grécia na Europa e no Mediterrâneo' },
+                        { imagem: 'img/mapa-grecia-atual.png', legenda: 'Grécia hoje' }
+                    ],
+                    referencias: [
+                        'Anthony Kenny, História da Filosofia',
+                        'Pierre Hadot',
+                        'Platão, Teeteto'
+                    ],
                     recomendacoes: [
                         { tipo: 'Livro', titulo: 'Mitologia Grega, Vol. I', texto: 'Junito de Souza Brandão (Editora Vozes)', imagem: 'img/rec-livro-6ano.avif' },
                         { tipo: 'Podcast', titulo: 'Noites Gregas', texto: 'Com o Professor Doutor Cláudio Moreno e o jornalista Filipe Speck', link: 'https://noitesgregas.com.br' }
@@ -35,7 +44,7 @@
                 },
             };
         </script>
-        <script src="calendario.js?v=20261214"></script>
+        <script src="calendario.js?v=20261215"></script>
     </head>
     <body>
         <div id="theme-toggle" role="group" aria-label="Tema">
