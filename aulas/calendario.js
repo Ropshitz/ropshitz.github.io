@@ -56,15 +56,6 @@
         }).join('') + '</ul></div>';
     }
 
-    function maps(list, page) {
-        if (!list || !list.length) return '';
-        return '<div class="card-recs card-maps"><h5>Mapas</h5>' + list.map(function (m) {
-            return '<figure><a href="' + esc(page || m.imagem) + '" title="' + (page ? 'Abrir na página da aula' : 'Abrir o mapa') + '">' +
-                '<img src="' + esc(m.imagem) + '" alt="Mapa: ' + esc(m.legenda) + '" loading="lazy"></a>' +
-                '<figcaption>' + esc(m.legenda) + '</figcaption></figure>';
-        }).join('') + '</div>';
-    }
-
     function refs(list) {
         if (!list || !list.length) return '';
         return '<div class="card-recs card-refs"><h5>Referências</h5><ul>' + list.map(function (r) {
@@ -159,9 +150,7 @@
                 video +
                 '<div class="card-body"><h4>' + esc(title) + '</h4>' +
                 (info.texto ? '<p>' + esc(info.texto) + '</p>' : '') +
-                maps(info.mapas, info.pagina) +
                 recs(info.recomendacoes) +
-                refs(info.referencias) +
                 (info.pagina ? '<p class="card-page"><a class="read-more" href="' + esc(info.pagina) + '">Abrir a página da aula →</a></p>' : '') +
                 '<div class="card-byline">Segunda-feira</div></div>' +
                 foot + '</article>';
