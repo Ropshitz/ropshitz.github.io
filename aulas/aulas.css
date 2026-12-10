@@ -428,3 +428,22 @@ button.cal-cell:hover { filter: brightness(1.1); }
 
 /* o card cheio não estica os vizinhos */
 .cards { align-items: start; }
+
+/* ---------- página de uma aula ---------- */
+
+.card-page { text-align: right; }
+.card-page a { color: inherit; }
+.aula-pagina #aula-video, .aula-pagina #aula-extras { max-width: 46rem; margin: 0 auto 2.6rem auto; }
+.mapa { margin-bottom: 3rem; }
+.mapa h2.section-label { font-weight: 400; font-style: normal; text-align: left; margin-top: 0; }
+.mapa-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+@media (min-width: 900px) { .mapa-grid { grid-template-columns: minmax(0, 1fr) 17rem; } }
+.mapa-tela { position: relative; background: #e6e6e6; }
+.mapa-tela img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.mapa-tela img[hidden] { display: none; }
+.mapa-camadas { font-family: var(--a-label); font-size: 0.78rem; }
+.mapa-camadas label { display: inline-block; margin: 0 0.9rem 0.35rem 0; cursor: pointer; }
+.mapa-camadas fieldset { margin: 0.8rem 0 0 0; padding: 0.6rem 0 0 0; border: 0; border-top: 1px solid var(--a-line); }
+.mapa-camadas legend { padding: 0 0.5rem 0 0; font-weight: 700; text-transform: uppercase; font-size: 0.68rem; }
+.mapa-botoes { margin: 0 0 0.8rem 0; text-indent: 0; width: auto; }
+.mapa-botoes button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--a-line-strong); padding: 5px 10px; cursor: pointer; }

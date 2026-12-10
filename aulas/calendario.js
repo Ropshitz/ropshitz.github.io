@@ -31,6 +31,50 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    // link do YouTube vira player dentro do cartão
+    function player(url) {
+        var yt = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/.exec(url || '');
+        if (yt) {
+            return '<div class="card-video"><iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] +
+                '" title="Vídeo da aula" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+        }
+        if (/\.(mp4|webm)$/i.test(url || '')) {
+            return '<div class="card-video"><video src="' + esc(url) + '" controls preload="metadata"></video></div>';
+        }
+        if (!url) return '<div class="card-video is-empty"><span>Vídeo em breve</span></div>';
+        return '';
+    }
+
+    function recs(list) {
+        if (!list || !list.length) return '';
+        return '<div class="card-recs"><h5>Recomendações</h5><ul>' + list.map(function (r) {
+            var name = esc(r.titulo);
+            if (r.link) name = '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + name + ' →</a>';
+            return '<li>' + (r.imagem ? '<img src="' + esc(r.imagem) + '" alt="Capa: ' + esc(r.titulo) + '" loading="lazy">' : '') +
+                '<div><span class="rec-tipo">' + esc(r.tipo) + '</span><strong>' + name + '</strong>' +
+                (r.texto ? '<span>' + esc(r.texto) + '</span>' : '') + '</div></li>';
+        }).join('') + '</ul></div>';
+    }
+
+    function maps(list, page) {
+        if (!list || !list.length) return '';
+        return '<div class="card-recs card-maps"><h5>Mapas</h5>' + list.map(function (m) {
+            return '<figure><a href="' + esc(page || m.imagem) + '" title="' + (page ? 'Abrir na página da aula' : 'Abrir o mapa') + '">' +
+                '<img src="' + esc(m.imagem) + '" alt="Mapa: ' + esc(m.legenda) + '" loading="lazy"></a>' +
+                '<figcaption>' + esc(m.legenda) + '</figcaption></figure>';
+        }).join('') + '</div>';
+    }
+
+    function refs(list) {
+        if (!list || !list.length) return '';
+        return '<div class="card-recs card-refs"><h5>Referências</h5><ul>' + list.map(function (r) {
+            return '<li>' + esc(r) + '</li>';
+        }).join('') + '</ul></div>';
+    }
+
+    // a página de cada aula usa os mesmos blocos
+    window.AulaBlocos = { player: player, recs: recs, refs: refs };
+
     // todas as segundas-feiras do período
     var lessons = [], byKey = {}, counts = { aula: 0, atividade: 0 };
     var n = 0;
@@ -89,47 +133,6 @@
             return '<div class="' + cls + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + inner + '</div>';
         }
 
-        // link do YouTube vira player dentro do cartão
-        function player(url) {
-            var yt = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/.exec(url || '');
-            if (yt) {
-                return '<div class="card-video"><iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] +
-                    '" title="Vídeo da aula" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
-            }
-            if (/\.(mp4|webm)$/i.test(url || '')) {
-                return '<div class="card-video"><video src="' + esc(url) + '" controls preload="metadata"></video></div>';
-            }
-            if (!url) return '<div class="card-video is-empty"><span>Vídeo em breve</span></div>';
-            return '';
-        }
-
-        function recs(list) {
-            if (!list || !list.length) return '';
-            return '<div class="card-recs"><h5>Recomendações</h5><ul>' + list.map(function (r) {
-                var name = esc(r.titulo);
-                if (r.link) name = '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + name + ' →</a>';
-                return '<li>' + (r.imagem ? '<img src="' + esc(r.imagem) + '" alt="Capa: ' + esc(r.titulo) + '" loading="lazy">' : '') +
-                    '<div><span class="rec-tipo">' + esc(r.tipo) + '</span><strong>' + name + '</strong>' +
-                    (r.texto ? '<span>' + esc(r.texto) + '</span>' : '') + '</div></li>';
-            }).join('') + '</ul></div>';
-        }
-
-        function maps(list) {
-            if (!list || !list.length) return '';
-            return '<div class="card-recs card-maps"><h5>Mapas</h5>' + list.map(function (m) {
-                return '<figure><a href="' + esc(m.imagem) + '" target="_blank" rel="noopener" title="Abrir o mapa em tamanho grande">' +
-                    '<img src="' + esc(m.imagem) + '" alt="Mapa: ' + esc(m.legenda) + '" loading="lazy"></a>' +
-                    '<figcaption>' + esc(m.legenda) + '</figcaption></figure>';
-            }).join('') + '</div>';
-        }
-
-        function refs(list) {
-            if (!list || !list.length) return '';
-            return '<div class="card-recs card-refs"><h5>Referências</h5><ul>' + list.map(function (r) {
-                return '<li>' + esc(r) + '</li>';
-            }).join('') + '</ul></div>';
-        }
-
         function card(l) {
             var info = data[l.key] || {};
             var date = l.d + ' de ' + MONTHS[l.m].toLowerCase();
@@ -156,9 +159,10 @@
                 video +
                 '<div class="card-body"><h4>' + esc(title) + '</h4>' +
                 (info.texto ? '<p>' + esc(info.texto) + '</p>' : '') +
-                maps(info.mapas) +
+                maps(info.mapas, info.pagina) +
                 recs(info.recomendacoes) +
                 refs(info.referencias) +
+                (info.pagina ? '<p class="card-page"><a class="read-more" href="' + esc(info.pagina) + '">Abrir a página da aula →</a></p>' : '') +
                 '<div class="card-byline">Segunda-feira</div></div>' +
                 foot + '</article>';
         }

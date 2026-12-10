@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Aula 1 · 6º ano - Aulas de Filosofia da Professora Ana</title>
+        <script>
+            // set the theme before first paint, to avoid a flash
+            (function () {
+                var t = null;
+                try { t = localStorage.getItem('theme'); } catch (e) {}
+                if (t !== 'light' && t !== 'dark') {
+                    t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.dataset.theme = t;
+            })();
+        </script>
+        <link rel="stylesheet" href="../notas/main.css">
+        <link rel="stylesheet" href="../notas/desktop.css">
+        <link rel="stylesheet" href="aulas.css?v=20261216">
+        <link rel="icon" type="image/png" href="favicon.png"/>
+        <script src="transicao.js?v=20261216"></script>
+        <script src="../notas/script.js"></script>
+        <script src="conteudo-6.js?v=20261216"></script>
+        <script src="aula.js?v=20261216" defer></script>
+        <script src="calendario.js?v=20261216"></script>
+    </head>
+    <body>
+        <div id="theme-toggle" role="group" aria-label="Tema">
+        <span class="thumb"></span>
+        <button type="button" data-theme-set="light" aria-label="Tema claro" title="Tema claro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+        <button type="button" data-theme-set="dark" aria-label="Tema escuro" title="Tema escuro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
+        </div>
+        <div id="title-wrap">
+        <a id="home-link" href="./">
+        <h5 id="pre-author">Filosofia</h5>
+        <h4 id="author">Professora Ana</h4>
+        </a>
+        <img id="title-mascot" src="mago.png" alt="Mago Negro"/>
+        </div>
+        <p class="turma"><span class="tag-dark">Fundamental</span><span class="tag-light">6º ano · Aula 1 · 1 de fevereiro</span></p>
+        <div class="lesson-page aula-pagina">
+            <div id="aula-video"></div>
+            <section class="mapa">
+                <h2 class="section-label">A Grécia na Europa e no Mediterrâneo</h2>
+                <div class="mapa-grid">
+                    <div class="mapa-tela" style="aspect-ratio:1800/1500">
+                        <img src="mapas/europa/01_mapa_base.png" alt="Mapa: A Grécia na Europa e no Mediterrâneo">
+                        <img data-layer="02_titulo.png" src="mapas/europa/02_titulo.png" alt="" loading="lazy">
+                        <img data-layer="03_mar_mar_mediterraneo.png" src="mapas/europa/03_mar_mar_mediterraneo.png" alt="" loading="lazy">
+                        <img data-layer="04_mar_mar_egeu.png" src="mapas/europa/04_mar_mar_egeu.png" alt="" loading="lazy">
+                        <img data-layer="05_mar_mar_jonico.png" src="mapas/europa/05_mar_mar_jonico.png" alt="" loading="lazy">
+                        <img data-layer="06_mar_mar_adriatico.png" src="mapas/europa/06_mar_mar_adriatico.png" alt="" loading="lazy">
+                        <img data-layer="07_mar_mar_negro.png" src="mapas/europa/07_mar_mar_negro.png" alt="" loading="lazy">
+                        <img data-layer="08_mar_oceano_atlantico.png" src="mapas/europa/08_mar_oceano_atlantico.png" alt="" loading="lazy">
+                        <img data-layer="09_mar_mar_do_norte.png" src="mapas/europa/09_mar_mar_do_norte.png" alt="" loading="lazy">
+                        <img data-layer="10_mar_mar_baltico.png" src="mapas/europa/10_mar_mar_baltico.png" alt="" loading="lazy">
+                        <img data-layer="11_mar_mar_tirreno.png" src="mapas/europa/11_mar_mar_tirreno.png" alt="" loading="lazy">
+                        <img data-layer="12_regiao_grecia.png" src="mapas/europa/12_regiao_grecia.png" alt="" loading="lazy">
+                        <img data-layer="13_regiao_chipre.png" src="mapas/europa/13_regiao_chipre.png" alt="" loading="lazy">
+                        <img data-layer="14_regiao_asia_menor.png" src="mapas/europa/14_regiao_asia_menor.png" alt="" loading="lazy">
+                        <img data-layer="15_regiao_egito.png" src="mapas/europa/15_regiao_egito.png" alt="" loading="lazy">
+                        <img data-layer="16_regiao_magna_grecia.png" src="mapas/europa/16_regiao_magna_grecia.png" alt="" loading="lazy">
+                        <img data-layer="17_cidade_atenas.png" src="mapas/europa/17_cidade_atenas.png" alt="" loading="lazy">
+                        <img data-layer="18_cidade_istambul_bizancio_constantinopla.png" src="mapas/europa/18_cidade_istambul_bizancio_constantinopla.png" alt="" loading="lazy">
+                        <img data-layer="19_cidade_roma.png" src="mapas/europa/19_cidade_roma.png" alt="" loading="lazy">
+                        <img data-layer="20_cidade_alexandria.png" src="mapas/europa/20_cidade_alexandria.png" alt="" loading="lazy">
+                        <img data-layer="21_cidade_siracusa.png" src="mapas/europa/21_cidade_siracusa.png" alt="" loading="lazy">
+                        <img data-layer="22_cidade_marselha_massalia.png" src="mapas/europa/22_cidade_marselha_massalia.png" alt="" loading="lazy">
+                        <img data-layer="23_cidade_bruxelas_uniao_europeia.png" src="mapas/europa/23_cidade_bruxelas_uniao_europeia.png" alt="" loading="lazy">
+                        <img data-layer="24_cidade_paris.png" src="mapas/europa/24_cidade_paris.png" alt="" loading="lazy">
+                        <img data-layer="25_cidade_londres.png" src="mapas/europa/25_cidade_londres.png" alt="" loading="lazy">
+                        <img data-layer="26_cidade_berlim.png" src="mapas/europa/26_cidade_berlim.png" alt="" loading="lazy">
+                        <img data-layer="27_cidade_moscou.png" src="mapas/europa/27_cidade_moscou.png" alt="" loading="lazy">
+                        <img data-layer="28_cidade_jerusalem.png" src="mapas/europa/28_cidade_jerusalem.png" alt="" loading="lazy">
+                        <img data-layer="29_cidade_efeso.png" src="mapas/europa/29_cidade_efeso.png" alt="" loading="lazy">
+                    </div>
+                    <div class="mapa-camadas">
+                        <p class="mapa-botoes"><button type="button" data-all="1">Mostrar tudo</button> <button type="button" data-all="0">Esconder tudo</button></p>
+                        <label><input type="checkbox" data-toggle="02_titulo.png" checked> Título</label>
+                        <fieldset><legend>Mares</legend><label><input type="checkbox" data-toggle="03_mar_mar_mediterraneo.png" checked> Mar Mediterrâneo</label><label><input type="checkbox" data-toggle="04_mar_mar_egeu.png" checked> Mar Egeu</label><label><input type="checkbox" data-toggle="05_mar_mar_jonico.png" checked> Mar Jônico</label><label><input type="checkbox" data-toggle="06_mar_mar_adriatico.png" checked> Mar Adriático</label><label><input type="checkbox" data-toggle="07_mar_mar_negro.png" checked> Mar Negro</label><label><input type="checkbox" data-toggle="08_mar_oceano_atlantico.png" checked> Oceano Atlântico</label><label><input type="checkbox" data-toggle="09_mar_mar_do_norte.png" checked> Mar do Norte</label><label><input type="checkbox" data-toggle="10_mar_mar_baltico.png" checked> Mar Báltico</label><label><input type="checkbox" data-toggle="11_mar_mar_tirreno.png" checked> Mar Tirreno</label></fieldset>
+                        <fieldset><legend>Regiões</legend><label><input type="checkbox" data-toggle="12_regiao_grecia.png" checked> Grécia</label><label><input type="checkbox" data-toggle="13_regiao_chipre.png" checked> Chipre</label><label><input type="checkbox" data-toggle="14_regiao_asia_menor.png" checked> Ásia Menor</label><label><input type="checkbox" data-toggle="15_regiao_egito.png" checked> Egito</label><label><input type="checkbox" data-toggle="16_regiao_magna_grecia.png" checked> Magna Grécia</label></fieldset>
+                        <fieldset><legend>Cidades</legend><label><input type="checkbox" data-toggle="17_cidade_atenas.png" checked> Atenas</label><label><input type="checkbox" data-toggle="18_cidade_istambul_bizancio_constantinopla.png" checked> Istambul (Bizâncio)</label><label><input type="checkbox" data-toggle="19_cidade_roma.png" checked> Roma</label><label><input type="checkbox" data-toggle="20_cidade_alexandria.png" checked> Alexandria</label><label><input type="checkbox" data-toggle="21_cidade_siracusa.png" checked> Siracusa</label><label><input type="checkbox" data-toggle="22_cidade_marselha_massalia.png" checked> Marselha (Massália)</label><label><input type="checkbox" data-toggle="23_cidade_bruxelas_uniao_europeia.png" checked> Bruxelas</label><label><input type="checkbox" data-toggle="24_cidade_paris.png" checked> Paris</label><label><input type="checkbox" data-toggle="25_cidade_londres.png" checked> Londres</label><label><input type="checkbox" data-toggle="26_cidade_berlim.png" checked> Berlim</label><label><input type="checkbox" data-toggle="27_cidade_moscou.png" checked> Moscou</label><label><input type="checkbox" data-toggle="28_cidade_jerusalem.png" checked> Jerusalém</label><label><input type="checkbox" data-toggle="29_cidade_efeso.png" checked> Éfeso</label></fieldset>
+                    </div>
+                </div>
+            </section>
+            <section class="mapa">
+                <h2 class="section-label">Grécia hoje</h2>
+                <div class="mapa-grid">
+                    <div class="mapa-tela" style="aspect-ratio:1600/1500">
+                        <img src="mapas/grecia/01_mapa_base.png" alt="Mapa: Grécia hoje">
+                        <img data-layer="02_titulo.png" src="mapas/grecia/02_titulo.png" alt="" loading="lazy">
+                        <img data-layer="03_mar_mar_egeu.png" src="mapas/grecia/03_mar_mar_egeu.png" alt="" loading="lazy">
+                        <img data-layer="04_mar_mar_jonico.png" src="mapas/grecia/04_mar_mar_jonico.png" alt="" loading="lazy">
+                        <img data-layer="05_mar_mar_de_creta.png" src="mapas/grecia/05_mar_mar_de_creta.png" alt="" loading="lazy">
+                        <img data-layer="06_mar_mar_mediterraneo.png" src="mapas/grecia/06_mar_mar_mediterraneo.png" alt="" loading="lazy">
+                        <img data-layer="07_mar_mar_da_tracia.png" src="mapas/grecia/07_mar_mar_da_tracia.png" alt="" loading="lazy">
+                        <img data-layer="08_regiao_macedonia.png" src="mapas/grecia/08_regiao_macedonia.png" alt="" loading="lazy">
+                        <img data-layer="09_regiao_tracia.png" src="mapas/grecia/09_regiao_tracia.png" alt="" loading="lazy">
+                        <img data-layer="10_regiao_epiro.png" src="mapas/grecia/10_regiao_epiro.png" alt="" loading="lazy">
+                        <img data-layer="11_regiao_tessalia.png" src="mapas/grecia/11_regiao_tessalia.png" alt="" loading="lazy">
+                        <img data-layer="12_regiao_peloponeso.png" src="mapas/grecia/12_regiao_peloponeso.png" alt="" loading="lazy">
+                        <img data-layer="13_regiao_atica.png" src="mapas/grecia/13_regiao_atica.png" alt="" loading="lazy">
+                        <img data-layer="14_regiao_ciclades.png" src="mapas/grecia/14_regiao_ciclades.png" alt="" loading="lazy">
+                        <img data-layer="15_regiao_dodecaneso.png" src="mapas/grecia/15_regiao_dodecaneso.png" alt="" loading="lazy">
+                        <img data-layer="16_regiao_creta.png" src="mapas/grecia/16_regiao_creta.png" alt="" loading="lazy">
+                        <img data-layer="17_regiao_albania.png" src="mapas/grecia/17_regiao_albania.png" alt="" loading="lazy">
+                        <img data-layer="18_regiao_macedonia_do_norte.png" src="mapas/grecia/18_regiao_macedonia_do_norte.png" alt="" loading="lazy">
+                        <img data-layer="19_regiao_bulgaria.png" src="mapas/grecia/19_regiao_bulgaria.png" alt="" loading="lazy">
+                        <img data-layer="20_regiao_turquia.png" src="mapas/grecia/20_regiao_turquia.png" alt="" loading="lazy">
+                        <img data-layer="21_cidade_atenas_capital.png" src="mapas/grecia/21_cidade_atenas_capital.png" alt="" loading="lazy">
+                        <img data-layer="22_cidade_pireu.png" src="mapas/grecia/22_cidade_pireu.png" alt="" loading="lazy">
+                        <img data-layer="23_cidade_tessalonica.png" src="mapas/grecia/23_cidade_tessalonica.png" alt="" loading="lazy">
+                        <img data-layer="24_cidade_patras.png" src="mapas/grecia/24_cidade_patras.png" alt="" loading="lazy">
+                        <img data-layer="25_cidade_heraklion.png" src="mapas/grecia/25_cidade_heraklion.png" alt="" loading="lazy">
+                        <img data-layer="26_cidade_corinto.png" src="mapas/grecia/26_cidade_corinto.png" alt="" loading="lazy">
+                        <img data-layer="27_cidade_esparta.png" src="mapas/grecia/27_cidade_esparta.png" alt="" loading="lazy">
+                        <img data-layer="28_cidade_olimpia.png" src="mapas/grecia/28_cidade_olimpia.png" alt="" loading="lazy">
+                        <img data-layer="29_cidade_delfos.png" src="mapas/grecia/29_cidade_delfos.png" alt="" loading="lazy">
+                        <img data-layer="30_cidade_rodes.png" src="mapas/grecia/30_cidade_rodes.png" alt="" loading="lazy">
+                        <img data-layer="31_cidade_corfu.png" src="mapas/grecia/31_cidade_corfu.png" alt="" loading="lazy">
+                        <img data-layer="32_cidade_mitilene_lesbos.png" src="mapas/grecia/32_cidade_mitilene_lesbos.png" alt="" loading="lazy">
+                        <img data-layer="33_montanha_monte_olimpo.png" src="mapas/grecia/33_montanha_monte_olimpo.png" alt="" loading="lazy">
+                        <img data-layer="34_montanha_monte_athos.png" src="mapas/grecia/34_montanha_monte_athos.png" alt="" loading="lazy">
+                        <img data-layer="35_cidade_istambul.png" src="mapas/grecia/35_cidade_istambul.png" alt="" loading="lazy">
+                    </div>
+                    <div class="mapa-camadas">
+                        <p class="mapa-botoes"><button type="button" data-all="1">Mostrar tudo</button> <button type="button" data-all="0">Esconder tudo</button></p>
+                        <label><input type="checkbox" data-toggle="02_titulo.png" checked> Título</label>
+                        <fieldset><legend>Mares</legend><label><input type="checkbox" data-toggle="03_mar_mar_egeu.png" checked> Mar Egeu</label><label><input type="checkbox" data-toggle="04_mar_mar_jonico.png" checked> Mar Jônico</label><label><input type="checkbox" data-toggle="05_mar_mar_de_creta.png" checked> Mar de Creta</label><label><input type="checkbox" data-toggle="06_mar_mar_mediterraneo.png" checked> Mar Mediterrâneo</label><label><input type="checkbox" data-toggle="07_mar_mar_da_tracia.png" checked> Mar da Trácia</label></fieldset>
+                        <fieldset><legend>Regiões</legend><label><input type="checkbox" data-toggle="08_regiao_macedonia.png" checked> Macedônia</label><label><input type="checkbox" data-toggle="09_regiao_tracia.png" checked> Trácia</label><label><input type="checkbox" data-toggle="10_regiao_epiro.png" checked> Epiro</label><label><input type="checkbox" data-toggle="11_regiao_tessalia.png" checked> Tessália</label><label><input type="checkbox" data-toggle="12_regiao_peloponeso.png" checked> Peloponeso</label><label><input type="checkbox" data-toggle="13_regiao_atica.png" checked> Ática</label><label><input type="checkbox" data-toggle="14_regiao_ciclades.png" checked> Cíclades</label><label><input type="checkbox" data-toggle="15_regiao_dodecaneso.png" checked> Dodecaneso</label><label><input type="checkbox" data-toggle="16_regiao_creta.png" checked> Creta</label><label><input type="checkbox" data-toggle="17_regiao_albania.png" checked> Albânia</label><label><input type="checkbox" data-toggle="18_regiao_macedonia_do_norte.png" checked> Macedônia do Norte</label><label><input type="checkbox" data-toggle="19_regiao_bulgaria.png" checked> Bulgária</label><label><input type="checkbox" data-toggle="20_regiao_turquia.png" checked> Turquia</label></fieldset>
+                        <fieldset><legend>Cidades</legend><label><input type="checkbox" data-toggle="21_cidade_atenas_capital.png" checked> Atenas</label><label><input type="checkbox" data-toggle="22_cidade_pireu.png" checked> Pireu</label><label><input type="checkbox" data-toggle="23_cidade_tessalonica.png" checked> Tessalônica</label><label><input type="checkbox" data-toggle="24_cidade_patras.png" checked> Patras</label><label><input type="checkbox" data-toggle="25_cidade_heraklion.png" checked> Heraklion</label><label><input type="checkbox" data-toggle="26_cidade_corinto.png" checked> Corinto</label><label><input type="checkbox" data-toggle="27_cidade_esparta.png" checked> Esparta</label><label><input type="checkbox" data-toggle="28_cidade_olimpia.png" checked> Olímpia</label><label><input type="checkbox" data-toggle="29_cidade_delfos.png" checked> Delfos</label><label><input type="checkbox" data-toggle="30_cidade_rodes.png" checked> Rodes</label><label><input type="checkbox" data-toggle="31_cidade_corfu.png" checked> Corfu</label><label><input type="checkbox" data-toggle="32_cidade_mitilene_lesbos.png" checked> Mitilene (Lesbos)</label><label><input type="checkbox" data-toggle="35_cidade_istambul.png" checked> Istambul</label></fieldset>
+                        <fieldset><legend>Montanhas</legend><label><input type="checkbox" data-toggle="33_montanha_monte_olimpo.png" checked> Monte Olimpo</label><label><input type="checkbox" data-toggle="34_montanha_monte_athos.png" checked> Monte Athos</label></fieldset>
+                    </div>
+                </div>
+            </section>
+            <div id="aula-extras"></div>
+        </div>
+        <p class="back"><a href="fundamental-6.html">← Calendário do 6º ano</a></p>
+        <p class="creditos">Vídeos produzidos no DaVinci Resolve · Animações feitas com Manim, biblioteca do Python</p>
+    </body>
+</html>
