@@ -59,7 +59,7 @@
     function refs(list) {
         if (!list || !list.length) return '';
         return '<div class="card-recs card-refs"><h5>Referências</h5><ul>' + list.map(function (r) {
-            return '<li>' + esc(r) + '</li>';
+            return '<li>' + esc(r).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</li>';
         }).join('') + '</ul></div>';
     }
 

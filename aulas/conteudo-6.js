@@ -6,11 +6,12 @@ window.CONTEUDO = {
         pagina: 'aula-6-1.html',
         // video: 'https://youtu.be/...',   <- cole aqui o link; o vídeo aparece no cartão
         referencias: [
-            'Anthony Kenny, A New History of Western Philosophy. Oxford University Press, 2010 (versão em inglês)',
-            'Pierre Hadot, O que é a filosofia antiga? Tradução de Dion Davi Macedo. Edições Loyola, 6ª edição, 2014',
-            'Platão, Teeteto · Crátilo. Editora da UFPA, 2ª edição, 1988',
-            'Cora Diamond, “Throwing Away the Ladder: How to Read the Tractatus”. Philosophy, vol. 63, n. 243, 1988, p. 5-27',
-            'Ludwig Wittgenstein, Investigações Filosóficas'
+            // formato ABNT, em ordem alfabética; **assim** fica em negrito
+            'DIAMOND, Cora. Throwing away the ladder: how to read the Tractatus. **Philosophy**, v. 63, n. 243, p. 5-27, 1988.',
+            'HADOT, Pierre. **O que é a filosofia antiga?** Tradução de Dion Davi Macedo. 6. ed. São Paulo: Edições Loyola, 2014.',
+            'KENNY, Anthony. **A new history of western philosophy**. Oxford: Oxford University Press, 2010.',
+            'PLATÃO. **Teeteto; Crátilo**. 2. ed. Belém: Editora da UFPA, 1988.',
+            'WITTGENSTEIN, Ludwig. **Investigações filosóficas** = Philosophische Untersuchungen. Apresentação, tradução e notas de João José R. L. de Almeida. Edição bilíngue: português e alemão. Lisboa: Relógio D’Água, 2025.'
         ],
         recomendacoes: [
             { tipo: 'Livro', titulo: 'Mitologia Grega, Vol. I', texto: 'Junito de Souza Brandão (Editora Vozes)', imagem: 'img/rec-livro-6ano.avif' },

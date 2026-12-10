@@ -448,6 +448,6 @@ button.cal-cell:hover { filter: brightness(1.1); }
 .mapa-botoes { margin: 0 0 0.8rem 0; text-indent: 0; width: auto; }
 .mapa-botoes button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--a-line-strong); padding: 5px 10px; cursor: pointer; }
 
-.aula-pagina .card-refs { margin-top: 2.4rem; }
-.aula-pagina .card-refs h5 { font-size: 1.05rem; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--a-line); }
-.aula-pagina .card-refs li { font-size: 1.1rem; line-height: 1.45; margin-bottom: 0.8rem; text-transform: uppercase; }
+.aula-pagina .card-refs { margin-top: 2.4rem; padding: 1.6rem 1.8rem 0.8rem; background: var(--t-a); color: var(--t-a-ink); }
+.aula-pagina .card-refs h5 { font-size: 0.85rem; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid currentColor; color: inherit; }
+.aula-pagina .card-refs li { font-size: 1.1rem; line-height: 1.45; margin-bottom: 0.9rem; text-align: left; }
